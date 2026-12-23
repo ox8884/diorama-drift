@@ -4712,5 +4712,15 @@ a=extmap-allow-mixed`)!==-1){let n=t.sdp.split(`
 <body>
 <canvas id="gl"></canvas>
 <div id="ui"></div>
+<script>
+// Opened from the arcade's shelf (밤샘 오락실, /arcade/ on the same site): a way back there, on the title screen only.
+// Nobody else sees it: not the PC file, not the claude.ai artifact, not a friend coming in by an invite link.
+if (self === top && document.referrer.startsWith(location.origin + '/arcade/')) {
+  const a = document.createElement('a'), s = document.createElement('style');
+  a.className = 'inst on toarcade'; a.href = '../arcade/index.html'; a.textContent = '다른 게임 고르기';   // .inst: the one class whose taps do not start the game
+  s.textContent = '.toarcade{left:calc(var(--u)*4 + var(--sl));right:auto;z-index:11;align-items:center;box-sizing:border-box;min-height:40px;padding:0 1.1em;font-size:max(calc(var(--u)*1.5),14px);text-decoration:none}body:not(:has([data-scr=title].on)) .toarcade{display:none}';
+  addEventListener('load', () => document.body.append(s, a));
+}
+</script>
 </body>
 </html>
